@@ -1,0 +1,62 @@
+.jobs-route-container {
+  width: 100%;
+  display: flex;
+  padding: 30px;
+  background-color: #000000;
+}
+.left-container {
+  width: 100%;
+  padding: 10px;
+}
+.profile-container {
+  padding: 20px;
+  background-image: url('https://assets.ccbp.in/frontend/react-js/profile-bg.png');
+  border-radius: 15px;
+  background-size: cover;
+}
+.profile-name {
+  color: #6366f1;
+}
+.profile-bio {
+  color: #2c364c;
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  width: 280px;
+  background-color: transparent;
+  border: 1px solid #2c2c2c; /* grey border like screenshot */
+  border-radius: 6px;
+  overflow: hidden; /* keeps button attached to input */
+}
+
+.search-input {
+  flex: 1;
+  background-color: transparent;
+  border: none;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #e2e2e2;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: #8f8f8f;
+}
+
+.search-btn {
+  background-color: transparent;
+  border: none;
+  width: 45px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-left: 1px solid #2c2c2c;
+  color: #8f8f8f;
+}
+.jobs-list{
+  list-style-type: none;
+  padding: 0px;
+}

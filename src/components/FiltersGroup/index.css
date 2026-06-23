@@ -1,0 +1,42 @@
+.horizantal-line {
+  border: none;
+  border-top: 1px solid #f1f5f9;
+  margin: 16px 0;
+}
+.filters-container {
+  padding: 16px;
+  color: #fff;
+}
+
+.filter-section {
+  margin-bottom: 20px;
+}
+
+.filter-heading {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.list-container {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.checkbox,
+.radio {
+  width: 16px;
+  height: 16px;
+  margin-right: 12px;
+}
+
+.label-text {
+  font-size: 14px;
+}

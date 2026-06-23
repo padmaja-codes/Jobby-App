@@ -1,0 +1,32 @@
+.similar-job-link {
+  color: inherit;
+  text-decoration: none;
+}
+.similar-job-card {
+  background: #202020;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.sim-header,
+.similar-header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.sim-logo {
+  width: 40px;
+}
+.sim-title {
+  font-size: 16px;
+  margin: 0;
+}
+.sim-desc {
+  color: #d1d5db;
+}
+.sim-footer {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  color: #cbd5e1;
+}
