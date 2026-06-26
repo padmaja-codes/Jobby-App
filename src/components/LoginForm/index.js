@@ -46,7 +46,7 @@ class LoginForm extends Component {
           PASSWORD
         </label>
         <input
-          type="text"
+          type="password"
           id="password"
           className="user-input-field"
           value={password}

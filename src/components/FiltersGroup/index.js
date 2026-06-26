@@ -4,8 +4,10 @@ const FiltersGroup = props => {
   const {
     employmentTypesList,
     salaryRangesList,
+    locationList,
     onChangeEmploymentType,
     onChangeSalary,
+    onChangeLocationList,
   } = props
 
   const renderEmploymentTypes = () => (
@@ -53,10 +55,33 @@ const FiltersGroup = props => {
     </div>
   )
 
+  const renderLocationFilter = () => (
+    <div className="filter-section">
+      <h1 className="filter-heading">Location</h1>
+      <ul className="list-container">
+        {locationList.map(each => (
+          <li key={each.locationId} className="list-item">
+            <input
+              type="checkbox"
+              id={each.locationId}
+              className="checkbox"
+              onChange={() => onChangeLocationList(each.locationId)}
+            />
+            <label htmlFor={each.locationId} className="label-text">
+              {each.label}
+            </label>
+          </li>
+        ))}
+      </ul>
+      <hr className="horizontal-line" />
+    </div>
+  )
+
   return (
     <div className="filters-container">
       {renderEmploymentTypes()}
       {renderSalaryRanges()}
+      {renderLocationFilter()}
     </div>
   )
 }

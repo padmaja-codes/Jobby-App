@@ -45,6 +45,29 @@ const salaryRangesList = [
   },
 ]
 
+const locationList = [
+  {
+    label: 'Hyderabad',
+    locationId: 'Hyderabad',
+  },
+  {
+    label: 'Bangalore',
+    locationId: 'Bangalore',
+  },
+  {
+    label: 'Chennai',
+    locationId: 'Chennai',
+  },
+  {
+    label: 'Delhi',
+    locationId: 'Delhi',
+  },
+  {
+    label: 'Mumbai',
+    locationId: 'Mumbai',
+  },
+]
+
 const apiStatusConstants = {
   initial: 'INITIAL',
   success: 'SUCCESS',
@@ -61,6 +84,7 @@ class Jobs extends Component {
     searchInput: '',
     salaryRange: '',
     typeOfEmployement: [],
+    selectedLocations: [],
   }
 
   componentDidMount() {
@@ -156,6 +180,19 @@ class Jobs extends Component {
       },
       () => this.getJobsList(),
     )
+  }
+
+  onChangeLocationList = locationId => {
+    this.setState(prev => {
+      let updatedLocation = [...prev.selectedLocations]
+
+      if (updatedLocation.includes(locationId)) {
+        updatedLocation = updatedLocation.filter(each => each !== locationId)
+      } else {
+        updatedLocation.push(locationId)
+      }
+      return {selectedLocations: updatedLocation}
+    })
   }
 
   onChangeSalary = salaryId => {
@@ -254,15 +291,20 @@ class Jobs extends Component {
   )
 
   renderJobsSuccess = () => {
-    const {jobsList} = this.state
+    const {jobsList, selectedLocations} = this.state
 
-    if (jobsList.length === 0) {
+    const filteredJobs =
+      selectedLocations.length === 0
+        ? jobsList
+        : jobsList.filter(job => selectedLocations.includes(job.location))
+
+    if (filteredJobs.length === 0) {
       return this.renderNoJobsView()
     }
 
     return (
       <ul className="jobs-list">
-        {jobsList.map(each => (
+        {filteredJobs.map(each => (
           <JobsCard key={each.id} jobDetails={each} />
         ))}
       </ul>
@@ -297,6 +339,8 @@ class Jobs extends Component {
               salaryRangesList={salaryRangesList}
               onChangeEmploymentType={this.onChangeEmploymentType}
               onChangeSalary={this.onChangeSalary}
+              locationList={locationList}
+              onChangeLocationList={this.onChangeLocationList}
             />
           </div>
 
@@ -318,7 +362,6 @@ class Jobs extends Component {
                 <BsSearch size={20} />
               </button>
             </div>
-
             {this.renderJobs()}
           </div>
         </div>

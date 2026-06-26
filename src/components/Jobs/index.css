@@ -25,9 +25,9 @@
   align-items: center;
   width: 280px;
   background-color: transparent;
-  border: 1px solid #2c2c2c; /* grey border like screenshot */
+  border: 1px solid #2c2c2c;
   border-radius: 6px;
-  overflow: hidden; /* keeps button attached to input */
+  overflow: hidden;
 }
 
 .search-input {
@@ -56,7 +56,7 @@
   border-left: 1px solid #2c2c2c;
   color: #8f8f8f;
 }
-.jobs-list{
+.jobs-list {
   list-style-type: none;
   padding: 0px;
 }

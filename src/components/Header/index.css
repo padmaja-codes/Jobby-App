@@ -1,6 +1,12 @@
 .header-container {
+  position: sticky;
+  top: 0;
+  width: 100vw;
   background-color: #202020;
   padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 150px;
 }
 
 .header-content {
